@@ -36,4 +36,6 @@ jobs:
         run: test -f app/google-services.json
 
       - name: Build APK
-        run: ./gradlew assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug

@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "732951265734",
+    "firebase_url": "https://rhf-malwer-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "rhf-malwer",
+    "storage_bucket": "rhf-malwer.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:732951265734:android:3728998b44f4ebc04bf2c7",
+        "android_client_info": {
+          "package_name": "com.rhf.devicemanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWMaPU0r441aa4WO63Z6LOd3QoM7bF5ZU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

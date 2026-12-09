@@ -1,0 +1,11 @@
+{
+  "rules": {
+    ".read": "auth != null && (root.child('admins').child(auth.uid).exists() || data.child('ownerUid').val() == auth.uid || data.child('participantUids').child(auth.uid).exists())",
+    ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+    "users": { "$uid": { ".write": "auth != null && auth.uid == $uid" } },
+    "device_requests": { "$id": { ".write": "auth != null && (newData.child('ownerUid').val() == auth.uid || root.child('admins').child(auth.uid).exists())" } },
+    "devices": { "$id": { ".write": "auth != null && (data.child('ownerUid').val() == auth.uid || root.child('admins').child(auth.uid).exists())" } },
+    "scan_reports": { "$id": { ".write": "auth != null && newData.child('ownerUid').val() == auth.uid" } },
+    "admin_messages": { "$conversation": { "$message": { ".write": "auth != null && (newData.child('senderUid').val() == auth.uid || root.child('admins').child(auth.uid).exists())" } } }
+  }
+}

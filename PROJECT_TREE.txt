@@ -1,0 +1,10 @@
+RHF-TRN/
+├── app/src/main/java/com/rhf/devicemanager/MainActivity.kt
+├── app/src/main/java/com/rhf/devicemanager/scanner/ApkScanner.kt
+├── app/src/main/java/com/rhf/devicemanager/firebase/RhfMessagingService.kt
+├── app/src/main/AndroidManifest.xml
+├── app/google-services.json
+├── database.rules.json
+├── README.md
+├── scripts/upload_to_github.sh
+└── .github/workflows/android.yml

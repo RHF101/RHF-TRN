@@ -20,8 +20,13 @@ class ApkScanner(private val context: Context) {
             val pm=context.packageManager
             val info=pm.getPackageArchiveInfo(temp.absolutePath, PackageManager.GET_PERMISSIONS or PackageManager.GET_ACTIVITIES or PackageManager.GET_SERVICES or PackageManager.GET_RECEIVERS or PackageManager.GET_PROVIDERS)
                 ?: return@withContext ScanReport(notes=listOf("File bukan APK valid atau metadata tidak dapat dibaca"))
-            info.applicationInfo.sourceDir=temp.absolutePath; info.applicationInfo.publicSourceDir=temp.absolutePath
-            val permissions=info.requestedPermissions?.toList().orEmpty()
+            val appInfo = info.applicationInfo
+                ?: return@withContext ScanReport(
+                    notes = listOf("Metadata aplikasi tidak tersedia")
+                )
+            appInfo.sourceDir = temp.absolutePath
+            appInfo.publicSourceDir = temp.absolutePath
+            val permissions = info.requestedPermissions?.toList().orEmpty()
             val notes=mutableListOf<String>()
             val dangerous=permissions.count { it in setOf("android.permission.READ_SMS","android.permission.RECEIVE_SMS","android.permission.RECORD_AUDIO","android.permission.CAMERA","android.permission.ACCESS_FINE_LOCATION","android.permission.REQUEST_INSTALL_PACKAGES","android.permission.SYSTEM_ALERT_WINDOW") }
             if (dangerous >= 3) notes += "Kombinasi permission sensitif perlu ditinjau"
